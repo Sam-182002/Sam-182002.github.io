@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ULTIMATE GAMING RIG — BUILD SPEC</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-orange: #ff6b00;
+      --neon-pink: #ff0080;
+      --bg-dark: #03020a;
+      --bg-panel: #0a0818;
+      --bg-card: #0d0d1a;
+      --grid-line: rgba(0, 245, 255, 0.07);
+      --glow-cyan: 0 0 20px rgba(0, 245, 255, 0.5), 0 0 60px rgba(0, 245, 255, 0.2);
+      --glow-orange: 0 0 20px rgba(255, 107, 0, 0.6), 0 0 60px rgba(255, 107, 0, 0.2);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      font-family: 'Rajdhani', sans-serif;
+      color: #c8d8e8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animated grid bg */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(var(--grid-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+      animation: gridPan 20s linear infinite;
+    }
+
+    @keyframes gridPan {
+      0% {
+        background-position: 0 0;
+      }
+
+      100% {
+        background-position: 60px 60px;
+      }
+    }
+
+    /* Scanlines */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 0, 0, 0.08) 2px,
+          rgba(0, 0, 0, 0.08) 4px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 60px 0 40px;
+      position: relative;
+    }
+
+    .header-eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 6px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      opacity: 0.8;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .header-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--neon-cyan) 50%, var(--neon-orange) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeDown 0.7s ease 0.1s both;
+      filter: drop-shadow(0 0 30px rgba(0, 245, 255, 0.3));
+    }
+
+    .header-sub {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 300;
+      letter-spacing: 3px;
+      color: rgba(200, 216, 232, 0.5);
+      margin-top: 12px;
+      text-transform: uppercase;
+      animation: fadeDown 0.8s ease 0.2s both;
+    }
+
+    .header-line {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 32px auto 0;
+      max-width: 600px;
+      animation: fadeDown 0.9s ease 0.3s both;
+    }
+
+    .header-line::before,
+    .header-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-cyan));
+    }
+
+    .header-line::after {
+      background: linear-gradient(90deg, var(--neon-cyan), transparent);
+    }
+
+    .header-line-diamond {
+      width: 8px;
+      height: 8px;
+      background: var(--neon-cyan);
+      transform: rotate(45deg);
+      box-shadow: var(--glow-cyan);
+    }
+
+    /* TOTAL BUDGET BAR */
+    .budget-bar {
+      background: linear-gradient(135deg, rgba(255, 107, 0, 0.1) 0%, rgba(255, 0, 128, 0.05) 100%);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      border-radius: 4px;
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 48px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.8s ease 0.5s both;
+    }
+
+    .budget-bar::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: var(--neon-orange);
+      box-shadow: var(--glow-orange);
+    }
+
+    .budget-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: rgba(255, 107, 0, 0.7);
+      text-transform: uppercase;
+    }
+
+    .budget-amount {
+      font-family: 'Orbitron', monospace;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--neon-orange);
+      text-shadow: var(--glow-orange);
+    }
+
+    .budget-parts {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px;
+      color: rgba(200, 216, 232, 0.4);
+      letter-spacing: 2px;
+    }
+
+    /* COMPONENT CARDS GRID */
+    .components-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 560px) {
+      .components-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid rgba(0, 245, 255, 0.1);
+      border-radius: 6px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .card:nth-child(1) {
+      animation-delay: 0.3s;
+    }
+
+    .card:nth-child(2) {
+      animation-delay: 0.4s;
+    }
+
+    .card:nth-child(3) {
+      animation-delay: 0.5s;
+    }
+
+    .card:nth-child(4) {
+      animation-delay: 0.6s;
+    }
+
+    .card:nth-child(5) {
+      animation-delay: 0.7s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0, 245, 255, 0.4);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(0, 245, 255, 0.1);
+    }
+
+    .card-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: 40px;
+      overflow: hidden;
+      z-index: 3;
+    }
+
+    .card-corner::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      border-style: solid;
+      border-width: 0 40px 40px 0;
+      border-color: transparent var(--neon-cyan) transparent transparent;
+      opacity: 0.6;
+    }
+
+    .card-accent {
+      height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-orange));
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+
+    .card-inner {
+      display: flex;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .card-image-wrap {
+      width: 140px;
+      min-width: 140px;
+      height: 130px;
+      background: rgba(0, 245, 255, 0.03);
+      border: 1px solid rgba(0, 245, 255, 0.1);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .card-image-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 60%, rgba(0, 245, 255, 0.05));
+      pointer-events: none;
+    }
+
+    .card-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 8px;
+      filter: drop-shadow(0 0 12px rgba(0, 245, 255, 0.15));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .card:hover .card-image-wrap img {
+      transform: scale(1.08);
+      filter: drop-shadow(0 0 20px rgba(0, 245, 255, 0.35));
+    }
+
+    .card-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-category {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: var(--neon-cyan);
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .card-name {
+      font-family: 'Orbitron', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.45;
+      letter-spacing: 0.5px;
+    }
+
+    .card-price {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--neon-orange);
+      text-shadow: 0 0 15px rgba(255, 107, 0, 0.4);
+      margin-top: auto;
+    }
+
+    .card-price span {
+      font-size: 0.7rem;
+      color: rgba(255, 107, 0, 0.6);
+      font-weight: 400;
+      letter-spacing: 2px;
+    }
+
+    .card-footer {
+      padding: 0 24px 20px;
+    }
+
+    .buy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: transparent;
+      border: 1px solid rgba(0, 245, 255, 0.3);
+      color: var(--neon-cyan);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .buy-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.08), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.4s ease;
+    }
+
+    .buy-btn:hover {
+      border-color: var(--neon-cyan);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 245, 255, 0.2), inset 0 0 20px rgba(0, 245, 255, 0.05);
+    }
+
+    .buy-btn:hover::before {
+      transform: translateX(100%);
+    }
+
+    .buy-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    /* SPECS TABLE */
+    .specs-section {
+      margin-top: 56px;
+      animation: fadeUp 0.8s ease 0.9s both;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--neon-cyan);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(0, 245, 255, 0.3), transparent);
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 13px;
+    }
+
+    .specs-table th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(0, 245, 255, 0.5);
+      border-bottom: 1px solid rgba(0, 245, 255, 0.1);
+    }
+
+    .specs-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      vertical-align: middle;
+    }
+
+    .specs-table tr:hover td {
+      background: rgba(0, 245, 255, 0.03);
+    }
+
+    .spec-cat {
+      color: rgba(200, 216, 232, 0.4);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .spec-name-cell {
+      color: #d8e8f8;
+      font-size: 12px;
+      max-width: 400px;
+    }
+
+    .spec-price-cell {
+      color: var(--neon-orange);
+      font-weight: bold;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .spec-link {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 1px;
+      border: 1px solid rgba(0, 245, 255, 0.2);
+      padding: 4px 10px;
+      border-radius: 2px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .spec-link:hover {
+      background: rgba(0, 245, 255, 0.1);
+      border-color: var(--neon-cyan);
+    }
+
+    .total-row td {
+      border-top: 2px solid rgba(255, 107, 0, 0.3);
+      border-bottom: none;
+      padding-top: 20px;
+    }
+
+    .total-label {
+      font-family: 'Orbitron', monospace;
+      font-size: 13px;
+      color: var(--neon-orange);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .total-price {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--neon-orange);
+      text-shadow: var(--glow-orange);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      padding: 24px 0;
+      border-top: 1px solid rgba(0, 245, 255, 0.08);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgba(200, 216, 232, 0.2);
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Pulsing indicator */
+    .live-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #00ff88;
+      box-shadow: 0 0 10px #00ff88;
+      margin-right: 8px;
+      animation: pulse 1.5s ease infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.4;
+        transform: scale(0.7);
+      }
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #03020a;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 245, 255, 0.2);
+      border-radius: 3px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 245, 255, 0.4);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="header-eyebrow"><span class="live-dot"></span>System Build Configuration</div>
+      <h1 class="header-title">Ultimate Gaming Rig</h1>
+      <p class="header-sub">High-Performance PC Build — 2025 Edition</p>
+      <div class="header-line">
+        <div class="header-line-diamond"></div>
+      </div>
+    </header>
+
+    <!-- BUDGET BAR -->
+    <div class="budget-bar">
+      <div>
+        <div class="budget-label">Total Build Cost</div>
+        <div class="budget-amount">₹1,34,500</div>
+      </div>
+      <div class="budget-parts">5 COMPONENTS</div>
+    </div>
+
+    <!-- COMPONENT CARDS -->
+    <div class="components-grid">
+
+      <!-- GPU -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-corner"></div>
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="https://www.ldlc.com/fiche/PB00695030.html"
+              onerror="this.src='https://m.media-amazon.com/images/I/71fJBgRO7bL._AC_SX679_.jpg'"
+              alt="ASUS Dual RTX 5060 Ti"
+              src="https://m.media-amazon.com/images/I/41LK8D7pR7L._SY300_SX300_QL70_FMwebp_.jpg">
+          </div>
+          <div class="card-info">
+            <div class="card-category">// GPU</div>
+            <div class="card-name">ASUS Dual RTX 5060 Ti 8GB GDDR7 OC — PCIe 5.0 · DLSS 4 · HDMI 2.1b</div>
+            <div class="card-price">₹49,000 <span>INR</span></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="buy-btn" href="https://www.amazon.in/ASUS-Dual-NVIDIA-GeForce-GDDR7/dp/B0F4DWKRBQ/" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+            BUY ON AMAZON
+          </a>
+        </div>
+      </div>
+
+      <!-- CPU -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-corner"></div>
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="https://m.media-amazon.com/images/I/61oTpBwt3wL._AC_SX679_.jpg" alt="AMD Ryzen 7 9700X"
+              onerror="this.src='https://m.media-amazon.com/images/I/61oTpBwt3wL._AC_SX679_.jpg'">
+          </div>
+          <div class="card-info">
+            <div class="card-category">// CPU</div>
+            <div class="card-name">AMD Ryzen 7 9700X — 8C/16T · 5.5GHz · AM5 · DDR5 · 65W TDP</div>
+            <div class="card-price">₹37,000 <span>INR</span></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="buy-btn" href="https://www.amazon.in/AMD-9700X-Processor-Integrated-Graphics/dp/B0D6NMDNNX"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+            BUY ON AMAZON
+          </a>
+        </div>
+      </div>
+
+      <!-- RAM -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-corner"></div>
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="https://m.media-amazon.com/images/I/71wLSL9gEEL._AC_SX679_.jpg"
+              alt="TeamGroup T-Force Delta RGB DDR5"
+              onerror="this.src='https://m.media-amazon.com/images/I/71wLSL9gEEL._AC_SX679_.jpg'">
+          </div>
+          <div class="card-info">
+            <div class="card-category">// RAM</div>
+            <div class="card-name">TeamGroup T-Force Delta RGB 16GB DDR5 6000MHz CL38 — ARGB · XMP 3.0/EXPO</div>
+            <div class="card-price">₹23,500 <span>INR</span></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="buy-btn" href="https://www.amazon.in/TeamGroup-T-Force-6000MHz-Desktop-Support/dp/B0CN39RDHC/"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+            BUY ON AMAZON
+          </a>
+        </div>
+      </div>
+
+      <!-- SSD -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-corner"></div>
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="https://m.media-amazon.com/images/I/61PgaK2JBQL._AC_SX679_.jpg" alt="Crucial P310 1TB SSD"
+              onerror="this.src='https://m.media-amazon.com/images/I/61PgaK2JBQL._AC_SX679_.jpg'">
+          </div>
+          <div class="card-info">
+            <div class="card-category">// STORAGE</div>
+            <div class="card-name">Crucial P310 1TB NVMe M.2 SSD — PCIe Gen4 · 7100 MB/s · 2280</div>
+            <div class="card-price">₹15,000 <span>INR</span></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="buy-btn" href="https://www.amazon.in/Crucial-P310-2280-PCIe-Gen4/dp/B0GMQWFX87/" target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+            BUY ON AMAZON
+          </a>
+        </div>
+      </div>
+
+      <!-- MOTHERBOARD -->
+      <div class="card">
+        <div class="card-accent"></div>
+        <div class="card-corner"></div>
+        <div class="card-inner">
+          <div class="card-image-wrap">
+            <img src="https://m.media-amazon.com/images/I/71UOqYQqjgL._SX679_.jpg" alt="MSI B650M Bomber WiFi"
+              onerror="this.src=':/https/m.media-amazon.com/images/I/81QoxVAJCGL._AC_SX679_.jpg'">
+          </div>
+          <div class="card-info">
+            <div class="card-category">// MOTHERBOARD</div>
+            <div class="card-name">MSI B650M Bomber WiFi — Micro-ATX · AM5 · DDR5 7800+ MT/s · PCIe 4.0</div>
+            <div class="card-price">₹10,000 <span>INR</span></div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <a class="buy-btn" href="https://www.amazon.in/MSI-B650M-Bomber-Motherboard-Micro-ATX/dp/B0DQCRTGW9/"
+            target="_blank">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 17L17 7M7 7h10v10" />
+            </svg>
+            BUY ON AMAZON
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /grid -->
+
+    <!-- FULL SPECS TABLE -->
+    <div class="specs-section">
+      <div class="section-header">
+        <div class="section-title">// Full Spec Sheet</div>
+        <div class="section-line"></div>
+      </div>
+      <table class="specs-table">
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Model</th>
+            <th>Price</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="spec-cat">GPU</td>
+            <td class="spec-name-cell">ASUS Dual RTX 5060 Ti 8GB GDDR7 OC — PCIe 5.0, DLSS 4</td>
+            <td class="spec-price-cell">₹49,000</td>
+            <td><a class="spec-link" href="https://www.amazon.in/ASUS-Dual-NVIDIA-GeForce-GDDR7/dp/B0F4DWKRBQ/"
+                target="_blank">→ AMAZON</a></td>
+          </tr>
+          <tr>
+            <td class="spec-cat">CPU</td>
+            <td class="spec-name-cell">AMD Ryzen 7 9700X — 8C/16T, 5.5GHz Boost, AM5, 65W</td>
+            <td class="spec-price-cell">₹37,000</td>
+            <td><a class="spec-link" href="https://www.amazon.in/AMD-9700X-Processor-Integrated-Graphics/dp/B0D6NMDNNX"
+                target="_blank">→ AMAZON</a></td>
+          </tr>
+          <tr>
+            <td class="spec-cat">RAM</td>
+            <td class="spec-name-cell">TeamGroup T-Force Delta RGB 16GB DDR5-6000 CL38, ARGB</td>
+            <td class="spec-price-cell">₹23,500</td>
+            <td><a class="spec-link"
+                href="https://www.amazon.in/TeamGroup-T-Force-6000MHz-Desktop-Support/dp/B0CN39RDHC/" target="_blank">→
+                AMAZON</a></td>
+          </tr>
+          <tr>
+            <td class="spec-cat">STORAGE</td>
+            <td class="spec-name-cell">Crucial P310 1TB NVMe M.2 PCIe Gen4 — 7100 MB/s</td>
+            <td class="spec-price-cell">₹15,000</td>
+            <td><a class="spec-link" href="https://www.amazon.in/Crucial-P310-2280-PCIe-Gen4/dp/B0GMQWFX87/"
+                target="_blank">→ AMAZON</a></td>
+          </tr>
+          <tr>
+            <td class="spec-cat">MOBO</td>
+            <td class="spec-name-cell">MSI B650M Bomber WiFi Micro-ATX — AM5, DDR5, PCIe 4.0</td>
+            <td class="spec-price-cell">₹10,000</td>
+            <td><a class="spec-link" href="https://www.amazon.in/MSI-B650M-Bomber-Motherboard-Micro-ATX/dp/B0DQCRTGW9/"
+                target="_blank">→ AMAZON</a></td>
+          </tr>
+          <tr class="total-row">
+            <td colspan="2" class="total-label">TOTAL BUILD COST</td>
+            <td class="total-price">₹1,34,500</td>
+            <td></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      &lt;GAMING_PC_BUILD&gt; · CONFIGURED 2025 · ALL PRICES IN INR · AMAZON.IN
+    </footer>
+
+  </div>
+
+  <script>
+    // Glitch effect on title hover
+    const title = document.querySelector('.header-title');
+    title.addEventListener('mouseenter', () => {
+      title.style.animation = 'none';
+      let count = 0;
+      const interval = setInterval(() => {
+        title.style.filter = count % 2 === 0
+          ? 'drop-shadow(3px 0 0 #ff0080) drop-shadow(-3px 0 0 #00f5ff)'
+          : 'drop-shadow(0 0 30px rgba(0,245,255,0.3))';
+        count++;
+        if (count > 6) {
+          clearInterval(interval);
+          title.style.filter = 'drop-shadow(0 0 30px rgba(0,245,255,0.3))';
+        }
+      }, 80);
+    });
+
+    // Card image fallback with Amazon CDN
+    const imgMap = {
+      0: 'https://m.media-amazon.com/images/I/41LK8D7pR7L._SY300_SX300_QL70_FMwebp_.jpg',  // GPU
+      1: 'https://m.media-amazon.com/images/I/41tUy4Z4RpL._SY300_SX300_QL70_FMwebp_.jpg',  // CPU
+      2: 'https://m.media-amazon.com/images/I/31lyE7PmlUL._SY300_SX300_QL70_FMwebp_.jpg',  // RAM
+      3: 'https://m.media-amazon.com/images/I/31YQrKrIv5L.jpg',  // SSD
+      4: 'https://m.media-amazon.com/images/I/41Pw5x1wtfL._SY300_SX300_QL70_FMwebp_.jpg',  // MOBO
+    };
+
+    document.querySelectorAll('.card-image-wrap img').forEach((img, i) => {
+      img.onerror = () => { img.src = imgMap[i]; img.onerror = null; };
+      img.src = imgMap[i];
+    });
+  </script>
+
+</body>
+
+</html>
